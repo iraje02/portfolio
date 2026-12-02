@@ -77,6 +77,13 @@
     "text": "Reflection: What I Would Improve\nThe deployment showed me where the front end was weakest. Shielding the electronics was necessary but not sufficient: in seawater, the real problems were thruster noise and sensor sealing. If I built it again, I would:\n\nPot or fully encapsulate the thermistor and pH probe so seawater can’t short them.\nMeasure the noise floor with the motors on and off, so each fix can be quantified.\nPut more physical distance or shielding between the thrusters and the analog lines.\nUse a faster-responding temperature sensor, or account for the lag in post-processing.\n\n\n\n\n\n\n\nFigure 7: Team 26 with our AUV at Dana Point: Julian Piedrahita, Paul Melendres, Lauren Staples and me."
   },
   {
+    "objectID": "e80/index.html#project-poster",
+    "href": "e80/index.html#project-poster",
+    "title": "Autonomous Underwater Robot for Water-Quality Sensing",
+    "section": "Project Poster",
+    "text": "Project Poster\n\n  Your browser can't display the PDF here. Open the poster (PDF)."
+  },
+  {
     "objectID": "labs/lab 4/lab4.html",
     "href": "labs/lab 4/lab4.html",
     "title": "Lab 4: Digital Audio",

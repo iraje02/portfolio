@@ -1,6 +1,8 @@
 ---
 title: "Autonomous Underwater Robot for Water-Quality Sensing"
 subtitle: "E80 Experimental Engineering · Harvey Mudd College · Spring 2026"
+resources:
+  - E80_26_poster.pdf
 format:
   html:
     toc: true
@@ -17,7 +19,7 @@ Our team built a low-cost autonomous underwater vehicle (AUV) as a prototype for
 
 The robot carried three sensors: an MPX5700 absolute pressure sensor, a Murata NTC thermistor (47 kΩ at 25 °C) and a SEN0161 pH probe. Each sensor fed an op-amp conditioning circuit that put its output inside the Teensy 4.0's 0–3.3 V analog input range. Data was logged at 10 Hz to an SD card. The pressure reading also drove a proportional depth controller. Everything ran from a 12 V battery regulated to a single 5 V rail (MC7805).
 
-![The waterproof electronics enclosure during assembly. The foil-wrapped shielding around the pH interface is visible through the lid.](images/electronics-enclosure.jpg){#fig-enclosure}
+![The waterproof electronics enclosure during assembly. The foil-wrapped shielding around the pH interface is visible through the lid.](images/electronics-enclosure.jpg){#fig-enclosure width="60%"}
 
 ## My Contributions
 
@@ -63,7 +65,7 @@ The SEN0161's output is small and high-impedance, so it is easily disturbed by l
 3. **Shielding.** Because the signal is so small, I built the interface on a small breadboard inside a Faraday cage: a plastic insulating housing, several layers of heavy-duty aluminum foil, and copper foil over the seams. The goal was to absorb and ground RF and electromagnetic interference.
 4. **Calibration.** We used pH 7, 8 and 9 buffer solutions, checked with litmus paper, which gave pH = −1.19 × V + 10.9.
 
-![Bench-testing the pH interface on a 5 V supply, with the probe connected and the copper-foil Faraday shield at right.](images/ph-bench-test.jpg){#fig-ph-bench width="70%"}
+![Bench-testing the pH interface on a 5 V supply, with the probe connected and the copper-foil Faraday shield at right.](images/ph-bench-test.jpg){#fig-ph-bench width="60%"}
 
 ### Pressure sensor interface
 
@@ -113,3 +115,11 @@ The deployment showed me where the front end was weakest. Shielding the electron
 - Use a faster-responding temperature sensor, or account for the lag in post-processing.
 
 ![Team 26 with our AUV at Dana Point: Julian Piedrahita, Paul Melendres, Lauren Staples and me.](images/team-dana-point.jpg){#fig-team width="70%"}
+
+## Project Poster
+
+```{=html}
+<object data="E80_26_poster.pdf" type="application/pdf" width="100%" height="1000px">
+  <p>Your browser can't display the PDF here. <a href="E80_26_poster.pdf">Open the poster (PDF)</a>.</p>
+</object>
+```
