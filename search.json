@@ -46,7 +46,7 @@
     "href": "e80/index.html#project-overview",
     "title": "Autonomous Underwater Robot for Water-Quality Sensing",
     "section": "Project Overview",
-    "text": "Project Overview\nTeam 26: Paul Melendres, Julian Piedrahita, Ishita Raje, Lauren Staples\nOur team built a low-cost autonomous underwater vehicle (AUV) as a prototype for tracking coastal ocean acidification. It measured pressure (for depth), temperature and pH. We tested it in the tank room, the Scripps Pool and pHake Lake. Then we deployed it at the Dana Point harbor dock on April 25, 2026.\nThe robot carried three sensors: an MPX5700 absolute pressure sensor, a Murata NTC thermistor (47 kΩ at 25 °C) and a SEN0161 pH probe. Each sensor fed an op-amp conditioning circuit that put its output inside the Teensy 4.0’s 0–3.3 V analog input range. Data was logged at 10 Hz to an SD card. The pressure reading also drove a proportional depth controller. Everything ran from a 12 V battery regulated to a single 5 V rail (MC7805).\n\n\n\n\n\n\nFigure 2: The waterproof electronics enclosure during assembly. The foil-wrapped shielding around the pH interface is visible through the lid."
+    "text": "Project Overview\nTeam 26: Paul Melendres, Julian Piedrahita, Ishita Raje, Lauren Staples\nOur team built a low-cost autonomous underwater vehicle (AUV) as a prototype for tracking coastal ocean acidification. It measured pressure (for depth), temperature and pH. We tested it in the tank room, the Scripps Pool and pHake Lake. Then we deployed it at the Dana Point harbor dock on April 25, 2026.\nThe robot carried three sensors: an MPX5700 absolute pressure sensor, a Murata NTC thermistor (47 kΩ at 25 °C) and a SEN0161 pH probe. Each sensor fed an op-amp conditioning circuit that put its output inside the Teensy 4.0’s 0–3.3 V analog input range. Data was logged at 10 Hz to an SD card. The pressure reading also drove a proportional depth controller. Everything ran from a 12 V battery regulated to a single 5 V rail (MC7805).\n📄 Project poster (PDF)\n\n\n\n\n\n\nFigure 2: The waterproof electronics enclosure during assembly. The foil-wrapped shielding around the pH interface is visible through the lid."
   },
   {
     "objectID": "e80/index.html#my-contributions",
@@ -75,6 +75,13 @@
     "title": "Autonomous Underwater Robot for Water-Quality Sensing",
     "section": "Reflection: What I Would Improve",
     "text": "Reflection: What I Would Improve\nThe deployment showed me where the front end was weakest. Shielding the electronics was necessary but not sufficient: in seawater, the real problems were thruster noise and sensor sealing. If I built it again, I would:\n\nPot or fully encapsulate the thermistor and pH probe so seawater can’t short them.\nMeasure the noise floor with the motors on and off, so each fix can be quantified.\nPut more physical distance or shielding between the thrusters and the analog lines.\nUse a faster-responding temperature sensor, or account for the lag in post-processing.\n\n\n\n\n\n\n\nFigure 7: Team 26 with our AUV at Dana Point: Julian Piedrahita, Paul Melendres, Lauren Staples and me."
+  },
+  {
+    "objectID": "e80/index.html#project-poster",
+    "href": "e80/index.html#project-poster",
+    "title": "Autonomous Underwater Robot for Water-Quality Sensing",
+    "section": "Project Poster",
+    "text": "Project Poster\n\n  Your browser can't display the PDF here. Open the poster (PDF)."
   },
   {
     "objectID": "labs/lab 4/lab4.html",
