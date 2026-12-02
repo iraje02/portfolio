@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>E80: Autonomous Underwater Robot – Ishita Raje | Engineering Portfolio</title>
+<title>Autonomous Underwater Robot for Water-Quality Sensing – Ishita Raje | Engineering Portfolio</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -74,6 +74,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -186,8 +215,16 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#project-overview" id="toc-project-overview" class="nav-link active" data-scroll-target="#project-overview">Project Overview</a></li>
   <li><a href="#my-contributions" id="toc-my-contributions" class="nav-link" data-scroll-target="#my-contributions">My Contributions</a></li>
-  <li><a href="#design-and-implementation" id="toc-design-and-implementation" class="nav-link" data-scroll-target="#design-and-implementation">Design and Implementation</a></li>
+  <li><a href="#design-and-implementation" id="toc-design-and-implementation" class="nav-link" data-scroll-target="#design-and-implementation">Design and Implementation</a>
+  <ul class="collapse">
+  <li><a href="#the-core-problem-matching-sensors-to-the-adc" id="toc-the-core-problem-matching-sensors-to-the-adc" class="nav-link" data-scroll-target="#the-core-problem-matching-sensors-to-the-adc">The core problem: matching sensors to the ADC</a></li>
+  <li><a href="#ph-sensor-interface-my-main-circuit" id="toc-ph-sensor-interface-my-main-circuit" class="nav-link" data-scroll-target="#ph-sensor-interface-my-main-circuit">pH sensor interface (my main circuit)</a></li>
+  <li><a href="#pressure-sensor-interface" id="toc-pressure-sensor-interface" class="nav-link" data-scroll-target="#pressure-sensor-interface">Pressure sensor interface</a></li>
+  <li><a href="#thermistor-temperature-interface" id="toc-thermistor-temperature-interface" class="nav-link" data-scroll-target="#thermistor-temperature-interface">Thermistor (temperature) interface</a></li>
+  <li><a href="#data-pipeline-and-control" id="toc-data-pipeline-and-control" class="nav-link" data-scroll-target="#data-pipeline-and-control">Data pipeline and control</a></li>
+  </ul></li>
   <li><a href="#testing-and-results" id="toc-testing-and-results" class="nav-link" data-scroll-target="#testing-and-results">Testing and Results</a></li>
+  <li><a href="#reflection-what-i-would-improve" id="toc-reflection-what-i-would-improve" class="nav-link" data-scroll-target="#reflection-what-i-would-improve">Reflection: What I Would Improve</a></li>
   </ul>
 </nav>
     </div>
@@ -196,7 +233,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">E80: Autonomous Underwater Robot</h1>
+<h1 class="title">Autonomous Underwater Robot for Water-Quality Sensing</h1>
+<p class="subtitle lead">E80 Experimental Engineering · Harvey Mudd College · Spring 2026</p>
 </div>
 
 
@@ -213,18 +251,160 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div id="fig-hero" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/robot-hero.jpg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Our AUV: a PVC frame with two thrusters on the top crossbar, foam floats for buoyancy, and the waterproof electronics enclosure strapped to the base, near the sensors.
+</figcaption>
+</figure>
+</div>
 <section id="project-overview" class="level2">
 <h2 class="anchored" data-anchor-id="project-overview">Project Overview</h2>
-<p>Documentation coming soon.</p>
+<p>Team 26: Paul Melendres, Julian Piedrahita, Ishita Raje, Lauren Staples</p>
+<p>Our team built a low-cost autonomous underwater vehicle (AUV) as a prototype for tracking coastal ocean acidification. It measured pressure (for depth), temperature and pH. We tested it in the tank room, the Scripps Pool and pHake Lake. Then we deployed it at the Dana Point harbor dock on April 25, 2026.</p>
+<p>The robot carried three sensors: an MPX5700 absolute pressure sensor, a Murata NTC thermistor (47 kΩ at 25 °C) and a SEN0161 pH probe. Each sensor fed an op-amp conditioning circuit that put its output inside the Teensy 4.0’s 0–3.3 V analog input range. Data was logged at 10 Hz to an SD card. The pressure reading also drove a proportional depth controller. Everything ran from a 12 V battery regulated to a single 5 V rail (MC7805).</p>
+<div id="fig-enclosure" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-enclosure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/electronics-enclosure.jpg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-enclosure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The waterproof electronics enclosure during assembly. The foil-wrapped shielding around the pH interface is visible through the lid.
+</figcaption>
+</figure>
+</div>
 </section>
 <section id="my-contributions" class="level2">
 <h2 class="anchored" data-anchor-id="my-contributions">My Contributions</h2>
+<p>My main work was the analog front end, meaning the circuits between the sensors and the microcontroller.</p>
+<ul>
+<li><strong>pH sensor interface (my circuit, start to finish):</strong> a unity-gain buffer and a non-inverting amplifier stage, designed to bring the probe’s small, high-impedance signal into the Teensy’s input range.</li>
+<li><strong>Pressure and temperature circuitry (co-designed with teammates):</strong> the op-amp stages that scale and shift each sensor’s signal into 0–3.3 V. We chose the resistor values together.</li>
+<li><strong>Thermistor characterization (Lab 4, with Lauren Staples):</strong> we fit Steinhart-Hart coefficients with confidence intervals to water-bath data, processed in MATLAB.</li>
+<li><strong>Data processing:</strong> the MATLAB conversion from raw Teensy ADC counts to volts, the first step before calibrating the data to depth, temperature and pH.</li>
+<li><strong>Team testing:</strong> checking neutral buoyancy, and checking that the motors could drive the robot up and down.</li>
+</ul>
+<p>My teammates mainly designed and built the mechanical side (frame, enclosure, ballast layout). The Teensy firmware was largely provided by the course.</p>
+<div id="fig-breadboard" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-breadboard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/conditioning-breadboard.jpg" class="img-fluid figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-breadboard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: My pH sensor interface: an MCP6002 dual op-amp (buffer and gain stage) on a mini breadboard, small enough to fit inside its Faraday cage in the enclosure.
+</figcaption>
+</figure>
+</div>
 </section>
 <section id="design-and-implementation" class="level2">
 <h2 class="anchored" data-anchor-id="design-and-implementation">Design and Implementation</h2>
+<section id="the-core-problem-matching-sensors-to-the-adc" class="level3">
+<h3 class="anchored" data-anchor-id="the-core-problem-matching-sensors-to-the-adc">The core problem: matching sensors to the ADC</h3>
+<p>The Teensy reads 0–3.3 V, and none of our sensors used that range on their own:</p>
+<ul>
+<li>The pressure sensor moves only about 0.2 V over a 0–3 m dive.</li>
+<li>The thermistor divider moves only a fraction of a volt over the temperatures we expected.</li>
+<li>The pH probe is a high-impedance source that swings only about 118 mV over pH 7–9.</li>
+</ul>
+<p>Each circuit therefore had to shift and amplify its signal so that it used most of the ADC range, without leaving 0–3.3 V, since readings outside that window aren’t valid. All three circuits used an MCP6002 dual op-amp on the single 5 V rail, with one output per Teensy pin (A00 pressure, A01 pH, A02 temperature).</p>
+<p>Every circuit shared the same noise measures:</p>
+<ul>
+<li>10 µF and 100 nF decoupling capacitors on each op-amp supply pin, to steady the supply and suppress high-frequency noise.</li>
+<li>A unity-gain buffer as the first stage, so the amplifier stage wouldn’t load the sensor or the divider.</li>
+</ul>
+</section>
+<section id="ph-sensor-interface-my-main-circuit" class="level3">
+<h3 class="anchored" data-anchor-id="ph-sensor-interface-my-main-circuit">pH sensor interface (my main circuit)</h3>
+<p>The SEN0161’s output is small and high-impedance, so it is easily disturbed by loading and by noise. I designed it in two stages:</p>
+<ol type="1">
+<li><p><strong>Reference and buffer.</strong> A 900 kΩ / 100 kΩ divider from 5 V makes a 0.5 V reference, driven by a unity-gain buffer. The buffer gives the probe a high input impedance, so the high-impedance electrode output isn’t loaded down.</p></li>
+<li><p><strong>Gain stage.</strong> The probe signal (about 0.38–0.50 V at this node) goes into a non-inverting amplifier with R4 = 1 MΩ feedback, R5 = 51 kΩ to ground and R3 = 601 kΩ to 5 V:</p>
+<p><span class="math display">\[V_{out} = V_p\left(\frac{R_4}{R_3} + \frac{R_4}{R_5} + 1\right) - 5\,\text{V}\cdot\frac{R_4}{R_3}\]</span></p>
+<p>That gives a gain of about 22.3, and the R3 path subtracts the offset. The design target at pin A01 was 0.331–3.012 V.</p></li>
+<li><p><strong>Shielding.</strong> Because the signal is so small, I built the interface on a small breadboard inside a Faraday cage: a plastic insulating housing, several layers of heavy-duty aluminum foil, and copper foil over the seams. The goal was to absorb and ground RF and electromagnetic interference.</p></li>
+<li><p><strong>Calibration.</strong> We used pH 7, 8 and 9 buffer solutions, checked with litmus paper, which gave pH = −1.19 × V + 10.9.</p></li>
+</ol>
+<div id="fig-ph-bench" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ph-bench-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/ph-bench-test.jpg" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ph-bench-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Bench-testing the pH interface on a 5 V supply, with the probe connected and the copper-foil Faraday shield at right.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="pressure-sensor-interface" class="level3">
+<h3 class="anchored" data-anchor-id="pressure-sensor-interface">Pressure sensor interface</h3>
+<p>The MPX5700 should output about 0.85 V at the surface (101.3 kPa) and about 1.05 V at 3 m of seawater (131.9 kPa), based on its datasheet transfer function. After a buffer, an inverting amplifier with an offset (Rn1 = 10 kΩ, gain of about 14, and a 40 kΩ / 10 kΩ divider setting about 1 V at the non-inverting input) maps that window to roughly 3.05 → 0.31 V at A00. The output voltage falls as depth increases.</p>
+<p><strong>Why inverting with an offset:</strong> the useful signal is a 0.2 V slice sitting on top of about 0.85 V. Subtracting a fixed reference before amplifying lets the gain go to that 0.2 V slice instead of being wasted on the fixed baseline.</p>
+<p>We calibrated the sensor in the tank room against a meter stick, in 0.2 m steps down to 1.4 m. That gave Depth [m] = −1.39 × V + 3.81, which went straight into the controller code. At Dana Point we adjusted the offset for local atmospheric pressure.</p>
+</section>
+<section id="thermistor-temperature-interface" class="level3">
+<h3 class="anchored" data-anchor-id="thermistor-temperature-interface">Thermistor (temperature) interface</h3>
+<p>The thermistor sits in a divider with a 47 kΩ resistor from 5 V, giving about 1.77–2.15 V over 13–19 °C. After a buffer, an inverting offset amplifier (gain of 7.1, with about 1.93 V at the non-inverting input) targets 0.36–3.06 V at A02, so warmer water reads as a lower voltage.</p>
+<p>In Lab 4 we characterized the thermistor with Steinhart-Hart coefficients. For deployment, though, we used a linear fit from four water baths (13–19 °C) checked against a digital thermometer: T [°C] = −4.69 × V + 25. Over a 6 °C span the linear fit was accurate enough and simpler to run on the microcontroller. The thermistor’s time constant in water is about 4 s, which matters for the results below.</p>
+</section>
+<section id="data-pipeline-and-control" class="level3">
+<h3 class="anchored" data-anchor-id="data-pipeline-and-control">Data pipeline and control</h3>
+<p>After each dive, MATLAB read the SD card’s .INF/.BIN files. I wrote the step that converts raw counts to volts (V = counts × 3.3 / 1024). The rest of the pipeline then converted the voltages to depth, temperature and pH using the calibration curves. Spikes from saltwater shorting, and values outside physically plausible ranges, were replaced with NaN. Before deployment we also used MATLAB to simulate the graphs we expected. The depth controller was proportional, stepping through waypoints every 0.6 m down to 3.0 m, with a 6 s motor stop at each one.</p>
+</section>
 </section>
 <section id="testing-and-results" class="level2">
 <h2 class="anchored" data-anchor-id="testing-and-results">Testing and Results</h2>
+<div id="fig-dock" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dock-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/dana-point-dock.jpg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dock-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Deploying from the Dana Point harbor dock, April 25, 2026.
+</figcaption>
+</figure>
+</div>
+<p><strong>Pre-deployment.</strong> We calibrated each sensor against a known reference and tested buoyancy, waterproofing and vertical motor control. A pre-deployment check confirmed that no sensor was railing at 0 or 3.3 V.</p>
+<p><strong>Depth control (team result).</strong> At Dana Point we ran about 40 trials and analyzed three. In the autonomous trial the robot stepped through its waypoints and reached a maximum recorded depth of 3.2 m. The deepest waypoint was 3.0 m, and a rope measurement gave 3.15 m. Below 0.6 m the descent became more continuous than stepped, possibly because buoyancy rises with depth.</p>
+<div id="fig-field" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-field-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/field-setup.jpg" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-field-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Field setup at Dana Point: the PVC frame (built by my teammates) beside the open electronics enclosure, with the foil-shielded pH interface on top and parafilm for sealing the sensors.
+</figcaption>
+</figure>
+</div>
+<p><strong>Noise: what worked and what didn’t.</strong> The hardware measures (decoupling, buffering, the Faraday cage, sensors mounted at the base of the frame away from the thrusters) were designed to reduce noise. They were not enough. In the first trial, motor noise corrupted the thermistor and pH readings. We adapted:</p>
+<ul>
+<li>We disabled the controller and added 250 g of ballast.</li>
+<li>We lowered the robot by hand on a marked rope to about 0.8 m, which removed the motor noise from the signals. Saltwater also shorted the thermistor and pH probe, which never happened in freshwater, and extra parafilm on the thermistor didn’t stop it. I didn’t measure noise levels before and after these changes, so I can’t put a number on the improvement. The main lesson: shielding the electronics wasn’t enough on its own, and isolation from the thrusters and sealing the sensors mattered more than I had planned for.</li>
+</ul>
+<p><strong>Temperature.</strong> The data suggests temperature falls with depth: about 20 °C near the surface, against a digital-thermometer reading of 18.7 °C. But the thermistor shorted while the robot was submerged, so most of the reading at depth is missing. The low value (around 14–15 °C) appears only as the robot came back up. That timing is consistent with the sensor’s roughly 4 s lag. I treat this as a rough trend, not a measured depth profile.</p>
+<p><strong>pH.</strong> Seawater shorted the probe once its cap was removed, so there’s no pH-versus-depth profile. Our reading of about 8 comes from a single water sample held in the probe cap. Litmus paper gave roughly 7.5–8.0. That’s one surface baseline value. It isn’t enough to say anything about acidification at the site.</p>
+</section>
+<section id="reflection-what-i-would-improve" class="level2">
+<h2 class="anchored" data-anchor-id="reflection-what-i-would-improve">Reflection: What I Would Improve</h2>
+<p>The deployment showed me where the front end was weakest. Shielding the electronics was necessary but not sufficient: in seawater, the real problems were thruster noise and sensor sealing. If I built it again, I would:</p>
+<ul>
+<li>Pot or fully encapsulate the thermistor and pH probe so seawater can’t short them.</li>
+<li>Measure the noise floor with the motors on and off, so each fix can be quantified.</li>
+<li>Put more physical distance or shielding between the thrusters and the analog lines.</li>
+<li>Use a faster-responding temperature sensor, or account for the lag in post-processing.</li>
+</ul>
+<div id="fig-team" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-team-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/team-dana-point.jpg" class="img-fluid figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-team-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Team 26 with our AUV at Dana Point: Julian Piedrahita, Paul Melendres, Lauren Staples and me.
+</figcaption>
+</figure>
+</div>
 
 
 </section>
