@@ -48,3 +48,47 @@ img.profile-photo {
   outline: 3px solid #2274a5;
   outline-offset: 4px;
 }
+.profile-links a.checkfirst-live {
+  background-color: #3D6A4F !important;
+}
+
+.profile-links a.checkfirst-live:hover {
+  background-color: #2F5440 !important;
+  filter: none;
+}
+
+.profile-links a.checkfirst-site {
+  background-color: #D6E8DC !important;
+  color: #2F5440 !important;
+}
+
+.profile-links a.checkfirst-site:hover {
+  background-color: #C4DDCC !important;
+  filter: none;
+}
+
+.project-links {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px !important;
+  margin: 32px 0;
+}
+
+.project-links > p {
+  display: contents;
+}
+
+.project-links a.profile-button {
+  width: auto !important;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 18px 12px;
+}
+
+@media (max-width: 600px) {
+  .project-links {
+    grid-template-columns: 1fr;
+    gap: 14px !important;
+  }
+}

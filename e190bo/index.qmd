@@ -1,9 +1,29 @@
 ---
 title: "E190BO: AI Amplified Prototyping"
+toc: false
 ---
 
-Projects and reflections from AI Amplified Prototyping.
+Explore my work with AI-assisted software prototyping.
+This course covers neural networks, agentic AI, and building
+and testing full-stack applications with AI coding tools.
 
-## Projects
+## Final Project
 
-Project documentation coming soon.
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+
+### Final Project: CheckFirst
+
+Building and deploying a full-stack web app that combines Google Safe
+Browsing link checks with an LLM verdict to help older adults spot scams.
+
+[View Final Project](final-project.qmd){.btn .btn-primary}
+
+:::
+:::
+:::
+
+:::

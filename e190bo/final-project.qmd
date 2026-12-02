@@ -1,0 +1,69 @@
+---
+title: "Final Project: CheckFirst, an AI Scam Checker for Older Adults"
+author: "Ishita Raje"
+date: "12/2/2026"
+lightbox: true
+---
+
+<div class="profile-links project-links">
+  <a class="profile-button checkfirst-live" href="https://e190finalproject-production.up.railway.app/" target="_blank" rel="noopener">Try CheckFirst ↗</a>
+  <a class="profile-button checkfirst-site" href="https://iraje02.github.io/checkfirst-site/" target="_blank" rel="noopener">Project Site ↗</a>
+  <a class="profile-button github" href="https://github.com/iraje02/e190_final_project" target="_blank" rel="noopener">GitHub ↗</a>
+</div>
+
+# Introduction
+For my E190BO final project, I designed, built, and deployed CheckFirst, a phone-friendly web app that helps older adults decide whether a text or email is a scam. Older adults, especially those living alone or far from family, are frequent scam targets and often cannot quickly ask someone for help. Existing spam filters work silently in the background and are not designed with older users in mind, so the goal of this project was to give them a simple place to paste a message and get a clear answer.
+
+When a user pastes a message, the app returns one of three levels: Likely scam, Be careful, or No warning signs found, along with 2 to 3 plain-language reasons and one next step. The app also has a practice mode, where users label example messages as "Scam" or "Not a scam" and see which scam types they miss most often. This was a solo project, and I built it using Claude Code as an agentic coding tool, with the backend written in FastAPI (Python), a Postgres database, and deployment on Railway.
+
+# Demo
+{{< video https://youtu.be/QJ901w4LUxw >}}
+
+# Design and Testing Methodology
+## System Architecture
+The app is split into a plain HTML, CSS, and JavaScript frontend and a FastAPI backend that runs in a Docker container on Railway. When the user taps Check, the frontend sends the message to a FastAPI endpoint. The backend first finds up to 10 links in the message and follows each one to see where it really goes. It then checks both the original and final link against the Google Safe Browsing API, and finally sends the message and the link results to Claude Haiku 4.5, which returns a structured verdict. Recent checks and practice scores are saved in a Postgres database using SQLModel. Figure 1 shows how each part of the system connects.
+
+![](images/checkfirst-architecture.png){fig-alt="Architecture diagram: the phone frontend sends a message to a FastAPI server, which checks links with Google Safe Browsing, asks Claude Haiku 4.5 for a verdict, and stores results in Postgres."}
+
+Figure 1: System diagram of CheckFirst showing the phone frontend, the FastAPI server and its five-step check pipeline, the external APIs, the database, and the workflow I used to build it with Claude Code.
+
+## LLM and Deterministic Checks
+One of the main design decisions was deciding which parts of the check the LLM should handle and which parts should be deterministic. The LLM is good at judging tone, urgency, and impersonation, but it can still guess wrong about a link. Because of this, a link flagged by Google Safe Browsing always produces Likely scam, no matter what the model says. This means the model never has the final say on a link that is already known to be malicious.
+
+## Never Calling a Message "Safe"
+Wrongly telling someone that a scam is safe is much more harmful than a false alarm, so the app never calls a message safe. The lowest level is "No warning signs found" instead. Similarly, if the model or the link check fails, the app tells the user that the check did not finish instead of treating an unchecked link as fine.
+
+## Link Following
+To see where a link actually leads, the server follows its redirects. Since the server is making requests on behalf of the user, I limited this so that it only reads headers and never opens the page, follows at most 5 redirects, and only goes to public addresses. This prevents the server from being used to reach internal services.
+
+## Privacy and Cost
+The app has no accounts and does not ask for any phone permissions. Instead, a random code stored on the phone keeps track of recent checks and practice scores. The text of the message is never stored, only the time, the answer, and a short topic. API keys are stored as environment variables on the server. I chose Claude Haiku 4.5 to keep each check fast and cheap. Each check uses about 1,650 input tokens and 190 output tokens, which comes to about a quarter of a cent per check.
+
+## Practice Mode
+Practice mode draws rounds from a bank of 48 labeled messages, which are sorted into categories based on the FBI's elder-fraud scam types. After each round, the user sees their score and the scam types they most often miss.
+
+## Building with Claude Code
+I used Claude Code to write the code, while I wrote the specifications, broke the work into pull requests, reviewed every merge, and tested with real users. The CLAUDE.md file defined the stack and the rules the agent had to follow, and it grew each time the agent made a mistake. The CONTRACT.md file defined what CheckFirst must always do, such as never calling a message "safe," never storing message text, and saying so when a check fails. Each change was done on its own branch and only merged after I read the pull request.
+
+## Automated Testing
+To measure whether each change actually helped, I built an automated test harness using a Claude Code subagent. The subagent runs 40 labeled real and scam messages against the live app after every change. The set mixes a public SMS phishing dataset with real messages. Since LLM output can vary between runs, each message is run 3 times, and the harness tracks missed scams, false alarms, and unneeded warnings. The subagent is not allowed to edit the code to raise its own score.
+
+# Technical Documentation
+## GitHub Repository
+The code for this project is available in the [GitHub repository](https://github.com/iraje02/e190_final_project).
+
+## Live App
+The deployed app can be tried at [e190finalproject-production.up.railway.app](https://e190finalproject-production.up.railway.app/).
+
+## Tech Stack
+FastAPI (Python), PostgreSQL with SQLModel, HTML/CSS/JavaScript, Anthropic Claude API (Haiku 4.5), Google Safe Browsing API, Docker, Railway, GitHub, and Claude Code.
+
+# Results and Discussion
+## Reducing False Alarms
+Running the test harness showed that harmless shortened links were getting extra "Be careful" verdicts. Too many warnings can make older users more anxious and less likely to trust the app, so reducing these was important. I added a step to follow links and check the final destination, which reduced false alarms by 40%. I also added a step to check for shortened links and only warn about them if they are known to be malicious. This reduced false alarms by another 20%.
+
+## User Testing
+I tested the app with older adults and caregivers. They checked their own messages and were happy that the verdicts were working. However, since most of them did not have a worrying message on hand, practice mode was the part they kept coming back to, which made it a core feature of the app. Testing also showed that copying and pasting a message was the real barrier, and that most testers did not use email. Because of this, I added step-by-step copy instructions next to the input box, made the main buttons larger, added a text-size slider, and moved email forwarding to a stretch goal.
+
+# Conclusion
+In conclusion, CheckFirst was successfully built and deployed as a full-stack web app that combines deterministic link checks with an LLM verdict to help older adults spot scams. This project gave me experience with REST API design, PostgreSQL and ORMs, LLM integration and prompt engineering, third-party API integration, Docker and cloud deployment, and automated LLM evaluation. It also showed me how much user testing changes a design, since the biggest improvements came from watching how older adults actually used the app.
