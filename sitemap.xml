@@ -1,63 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/blog.html</loc>
+    <loc>https://iraje02.github.io/portfolio/blog.html</loc>
     <lastmod>2026-10-31T23:58:15.380Z</lastmod>
   </url>
   <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/e190bo/index.html</loc>
+    <loc>https://iraje02.github.io/portfolio/e190bo/index.html</loc>
     <lastmod>2026-12-02T22:47:36.334Z</lastmod>
   </url>
   <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/e155/project-proposal.html</loc>
-    <lastmod>2026-11-07T18:46:08.530Z</lastmod>
+    <loc>https://iraje02.github.io/portfolio/e155/project-proposal.html</loc>
+    <lastmod>2026-12-03T09:31:13.949Z</lastmod>
   </url>
   <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/index.html</loc>
-    <lastmod>2026-11-07T18:42:37.404Z</lastmod>
-  </url>
-  <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/posts/first-post.html</loc>
-    <lastmod>2026-10-31T23:58:15.413Z</lastmod>
-  </url>
-  <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/labs/lab 2/lab2.html</loc>
-    <lastmod>2026-10-31T23:58:15.402Z</lastmod>
-  </url>
-  <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/labs/lab 7/lab7.html</loc>
-    <lastmod>2026-11-01T00:22:08.740Z</lastmod>
-  </url>
-  <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/labs/lab 1/lab1.html</loc>
-    <lastmod>2026-10-31T23:58:15.395Z</lastmod>
-  </url>
-  <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/labs/lab 6/lab6.html</loc>
-    <lastmod>2026-11-04T07:06:09.482Z</lastmod>
-  </url>
-  <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/labs/lab 5/lab5.html</loc>
-    <lastmod>2026-10-31T23:58:15.409Z</lastmod>
-  </url>
-  <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/labs/lab 4/lab4.html</loc>
-    <lastmod>2026-10-31T23:58:15.403Z</lastmod>
-  </url>
-  <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/e80/index.html</loc>
-    <lastmod>2026-12-02T09:59:37.224Z</lastmod>
-  </url>
-  <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/about.html</loc>
+    <loc>https://iraje02.github.io/portfolio/about.html</loc>
     <lastmod>2026-10-31T23:58:15.380Z</lastmod>
   </url>
   <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/e155/index.html</loc>
-    <lastmod>2026-11-07T18:45:49.912Z</lastmod>
+    <loc>https://iraje02.github.io/portfolio/e80/index.html</loc>
+    <lastmod>2026-12-02T09:59:37.224Z</lastmod>
   </url>
   <url>
-    <loc>https://iraje02.github.io/e155-microps-quarto-portfolio/e190bo/final-project.html</loc>
+    <loc>https://iraje02.github.io/portfolio/labs/lab 4/lab4.html</loc>
+    <lastmod>2026-10-31T23:58:15.403Z</lastmod>
+  </url>
+  <url>
+    <loc>https://iraje02.github.io/portfolio/labs/lab 5/lab5.html</loc>
+    <lastmod>2026-10-31T23:58:15.409Z</lastmod>
+  </url>
+  <url>
+    <loc>https://iraje02.github.io/portfolio/labs/lab 6/lab6.html</loc>
+    <lastmod>2026-11-04T07:06:09.482Z</lastmod>
+  </url>
+  <url>
+    <loc>https://iraje02.github.io/portfolio/labs/lab 1/lab1.html</loc>
+    <lastmod>2026-10-31T23:58:15.395Z</lastmod>
+  </url>
+  <url>
+    <loc>https://iraje02.github.io/portfolio/labs/lab 7/lab7.html</loc>
+    <lastmod>2026-11-01T00:22:08.740Z</lastmod>
+  </url>
+  <url>
+    <loc>https://iraje02.github.io/portfolio/labs/lab 2/lab2.html</loc>
+    <lastmod>2026-10-31T23:58:15.402Z</lastmod>
+  </url>
+  <url>
+    <loc>https://iraje02.github.io/portfolio/posts/first-post.html</loc>
+    <lastmod>2026-10-31T23:58:15.413Z</lastmod>
+  </url>
+  <url>
+    <loc>https://iraje02.github.io/portfolio/index.html</loc>
+    <lastmod>2026-11-07T18:42:37.404Z</lastmod>
+  </url>
+  <url>
+    <loc>https://iraje02.github.io/portfolio/e155/midpoint-checkoff.html</loc>
+    <lastmod>2026-12-03T09:31:11.300Z</lastmod>
+  </url>
+  <url>
+    <loc>https://iraje02.github.io/portfolio/e155/index.html</loc>
+    <lastmod>2026-12-03T09:35:03.946Z</lastmod>
+  </url>
+  <url>
+    <loc>https://iraje02.github.io/portfolio/e190bo/final-project.html</loc>
     <lastmod>2026-12-02T22:57:58.977Z</lastmod>
   </url>
 </urlset>
