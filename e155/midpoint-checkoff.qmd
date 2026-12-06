@@ -1,0 +1,17 @@
+---
+title: "E155 Final Project Design Review"
+author: "Ishita Raje and Kathy Guo"
+date: "11/17/2026"
+resources:
+  - midpoint-checkoff.pdf
+---
+
+At the midpoint of the project, the full GSR path was working on hardware, from the sensor through the ADC to the filter on the FPGA. Every FPGA block passed its own testbench, and the full top-level design passed an end-to-end test of 692 frames with 0 errors. This report covers our block diagrams, breadboard schematics, MCU routines, and how we addressed the GSR acquisition, which was the riskiest part of the design.
+
+[Download the Midpoint Checkoff (PDF)](midpoint-checkoff.pdf){.btn .btn-primary}
+
+```{=html}
+<object data="midpoint-checkoff.pdf" type="application/pdf" width="100%" height="1000px">
+  <p>Your browser can't display the PDF here. <a href="midpoint-checkoff.pdf">Open the midpoint checkoff (PDF)</a>.</p>
+</object>
+```

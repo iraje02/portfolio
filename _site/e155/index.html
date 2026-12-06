@@ -146,6 +146,73 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Explore my work with microcontrollers, FPGAs, and embedded systems. These labs cover digital logic, hardware interfaces, and the design and testing of integrated hardware and software systems.</p>
+<section id="final-project" class="level2">
+<h2 class="anchored" data-anchor-id="final-project">Final Project</h2>
+<section id="project-timeline" class="level3">
+<h3 class="anchored" data-anchor-id="project-timeline">Project Timeline</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Milestone</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10/27</td>
+<td>Project Proposal</td>
+<td>Complete</td>
+</tr>
+<tr class="even">
+<td>11/10 – 11/17</td>
+<td>Design Review Presentation</td>
+<td>Complete</td>
+</tr>
+<tr class="odd">
+<td>11/17 – 11/18</td>
+<td>Midpoint Report and Demo</td>
+<td>Complete</td>
+</tr>
+<tr class="even">
+<td>12/8 – 12/9</td>
+<td>Final Checkoff</td>
+<td>Upcoming</td>
+</tr>
+<tr class="odd">
+<td>12/10</td>
+<td>Final Report Website</td>
+<td>Upcoming</td>
+</tr>
+<tr class="even">
+<td>12/11</td>
+<td>Demo Day</td>
+<td>Upcoming</td>
+</tr>
+</tbody>
+</table>
+</section>
+<div class="grid">
+<div class="g-col-12 g-col-md-6">
+<div class="card h-100">
+<section id="project-proposal" class="level3 card-body">
+<h3 class="anchored" data-anchor-id="project-proposal">Project Proposal</h3>
+<p>An overview of the proposed project, including its goals, system architecture, hardware components, and implementation plan.</p>
+<p><a href="../e155/project-proposal.html" class="btn btn-primary">View Proposal</a></p>
+</section>
+</div>
+</div>
+<div class="g-col-12 g-col-md-6">
+<div class="card h-100">
+<section id="design-review" class="level3 card-body">
+<h3 class="anchored" data-anchor-id="design-review">Design Review</h3>
+<p>Midpoint progress on the polygraph, including block diagrams, schematics, MCU routines, and verification of the GSR signal path.</p>
+<p><a href="../e155/midpoint-checkoff.html" class="btn btn-primary">View Design Review</a></p>
+</section>
+</div>
+</div>
+</div>
+</section>
 <section id="labs" class="level2">
 <h2 class="anchored" data-anchor-id="labs">Labs</h2>
 <div class="grid">
@@ -209,20 +276,6 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="lab-7-aes-encryption">Lab 7: AES Encryption</h3>
 <p>Implementing AES-128 encryption on an FPGA, with a microcontroller sending plaintext and a key over SPI and receiving the encrypted result.</p>
 <p><a href="../labs/lab 7/lab7.html" class="btn btn-primary">View Lab 7</a></p>
-</section>
-</div>
-</div>
-</div>
-</section>
-<section id="final-project" class="level2">
-<h2 class="anchored" data-anchor-id="final-project">Final Project</h2>
-<div class="grid">
-<div class="g-col-12 g-col-md-6">
-<div class="card h-100">
-<section id="project-proposal" class="level3 card-body">
-<h3 class="anchored" data-anchor-id="project-proposal">Project Proposal</h3>
-<p>An overview of the proposed project, including its goals, system architecture, hardware components, and implementation plan.</p>
-<p><a href="../e155/project-proposal.html" class="btn btn-primary">View Proposal</a></p>
 </section>
 </div>
 </div>
@@ -305,7 +358,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/iraje02\.github\.io\/e155-microps-quarto-portfolio\/");
+        var filterRegex = new RegExp("https:\/\/iraje02\.github\.io\/portfolio\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

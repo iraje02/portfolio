@@ -1,11 +1,62 @@
 ---
 title: "E155: Microprocessors"
 toc: false
+resources:
+  - proposal.pdf
+  - design-review.pdf
 ---
 
 Explore my work with microcontrollers, FPGAs, and embedded systems.
 These labs cover digital logic, hardware interfaces, and the design
 and testing of integrated hardware and software systems.
+
+## Final Project
+
+### Project Timeline
+
+| Date | Milestone | Status |
+|---|---|---|
+| 10/27 | Project Proposal | Complete |
+| 11/10 – 11/17 | Design Review Presentation | Complete |
+| 11/17 – 11/18 | Midpoint Report and Demo | Complete |
+| 12/8 – 12/9 | Final Checkoff | Upcoming |
+| 12/10 | Final Report Website | Upcoming |
+| 12/11 | Demo Day | Upcoming |
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+
+
+### Project Proposal
+
+An overview of the proposed project, including its goals,
+system architecture, hardware components, and implementation plan.
+
+[View Proposal](project-proposal.qmd){.btn .btn-primary}
+
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+
+### Design Review
+
+Midpoint progress on the polygraph, including block diagrams,
+schematics, MCU routines, and verification of the GSR signal path.
+
+[View Design Review](midpoint-checkoff.qmd){.btn .btn-primary}
+
+:::
+:::
+:::
+
+:::
 
 ## Labs
 
@@ -114,27 +165,6 @@ microcontroller sending plaintext and a key over SPI
 and receiving the encrypted result.
 
 [View Lab 7](../labs/lab%207/lab7.qmd){.btn .btn-primary}
-
-:::
-:::
-:::
-
-:::
-
-## Final Project
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card .h-100}
-::: {.card-body}
-
-### Project Proposal
-
-An overview of the proposed project, including its goals,
-system architecture, hardware components, and implementation plan.
-
-[View Proposal](project-proposal.qmd){.btn .btn-primary}
 
 :::
 :::
