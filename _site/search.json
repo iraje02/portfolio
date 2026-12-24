@@ -30,9 +30,9 @@
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "About",
+    "title": "About Me",
     "section": "",
-    "text": "About this site"
+    "text": "I’m Ishita Raje, a junior engineering major at Harvey Mudd College with a concentration in political science. My experience spans computational modeling, embedded systems, digital design, microfluidics, and hands-on prototyping. I’m looking for a summer 2027 role where I can apply what I’ve learned in my classes and projects to the real world."
   },
   {
     "objectID": "e80/index.html",
@@ -478,14 +478,14 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Engineering Portfolio",
+    "title": "Ishita Raje",
     "section": "",
-    "text": "I’m Ishita Raje, an Engineering student at Harvey Mudd College interested in building technologies at the intersection of hardware, computation, and the life sciences. My experience spans computational modeling, embedded systems, digital design, microfluidics, and hands-on prototyping. I enjoy working across disciplines to turn technical ideas into physical, testable systems. You can learn more about my work experience and projects on my LinkedIn and GitHub."
+    "text": "I build and test sensor systems, from analog circuits to embedded hardware.\nI’m a junior engineering student at Harvey Mudd College interested in firmware, digital design and software development."
   },
   {
     "objectID": "index.html#explore-my-courses",
     "href": "index.html#explore-my-courses",
-    "title": "Engineering Portfolio",
+    "title": "Ishita Raje",
     "section": "Explore My Courses",
     "text": "Explore My Courses\n\nE155: Microprocessors\nE190BO: AI Amplified Prototyping\nE80: Autonomous Underwater Robot"
   },
@@ -614,5 +614,61 @@
     "title": "Final Project: CheckFirst, an AI Scam Checker for Older Adults",
     "section": "User Testing",
     "text": "User Testing\nI tested the app with older adults and caregivers. They checked their own messages and were happy that the verdicts were working. However, since most of them did not have a worrying message on hand, practice mode was the part they kept coming back to, which made it a core feature of the app. Testing also showed that copying and pasting a message was the real barrier, and that most testers did not use email. Because of this, I added step-by-step copy instructions next to the input box, made the main buttons larger, added a text-size slider, and moved email forwarding to a stretch goal."
+  },
+  {
+    "objectID": "resume.html",
+    "href": "resume.html",
+    "title": "Resume",
+    "section": "",
+    "text": "Download my resume (PDF)\n\n  Your browser can't display the PDF here. Open my resume (PDF)."
+  },
+  {
+    "objectID": "courses.html",
+    "href": "courses.html",
+    "title": "Courses",
+    "section": "",
+    "text": "E155: Microprocessors\nLabs on microcontrollers, FPGAs, and embedded systems, covering digital logic, hardware interfaces, and testing.\nView E155 Labs\n\n\n\n\n\n\nE190BO: AI Amplified Prototyping\nAI-assisted software prototyping, covering neural networks, agentic AI, and building and testing full-stack applications.\nView E190BO"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Multisensor Polygraph\nAn E155 final project with Kathy Guo that measures heart rate and skin conductance during a question-and-answer session, using an STM32 microcontroller and an FPGA.\nView Project\n\n\n\n\n\n\n\nAutonomous Underwater Robot\nA low-cost underwater vehicle that measures depth, temperature and pH. I designed the pH sensor circuit, and our team deployed it at Dana Point.\nView Project\n\n\n\n\n\n\n\nAES-128 Hardware Accelerator\nAn encryption core I designed in SystemVerilog for an FPGA. It encrypts 128-bit messages sent by an STM32 over SPI, and I tested it in simulation and on hardware.\nView Project\n\n\n\n\n\n\n\nSTM32 Wi-Fi Temperature Monitor\nA web page that shows readings from a temperature sensor, controls an LED and changes the sensor’s resolution. I wrote the SPI and sensor drivers in C and checked the signal timing on an oscilloscope.\nView Project\n\n\n\n\n\n\n\nCheckFirst\nA phone-friendly web app that helps older adults decide whether a text or email is a scam.\nView Project"
+  },
+  {
+    "objectID": "index.html#projects",
+    "href": "index.html#projects",
+    "title": "Ishita Raje",
+    "section": "Projects",
+    "text": "Projects\n\n\n\n\n\nMultisensor Polygraph\nAn E155 final project with Kathy Guo that measures heart rate and skin conductance during a question-and-answer session, using an STM32 microcontroller and an FPGA.\nView Project\n\n\n\n\n\n\n\nAutonomous Underwater Robot\nA low-cost underwater vehicle that measures depth, temperature and pH. I designed the pH sensor circuit, and our team deployed it at Dana Point.\nView Project\n\n\n\n\n\n\n\nAES-128 Hardware Accelerator\nAn encryption core I designed in SystemVerilog for an FPGA. It encrypts 128-bit messages sent by an STM32 over SPI, and I tested it in simulation and on hardware.\nView Project\n\n\n\n\n\n\n\nSTM32 Wi-Fi Temperature Monitor\nA web page that shows readings from a temperature sensor, controls an LED and changes the sensor’s resolution. I wrote the SPI and sensor drivers in C and checked the signal timing on an oscilloscope.\nView Project\n\n\n\n\n\n\n\nCheckFirst\nA phone-friendly web app that helps older adults decide whether a text or email is a scam.\nView Project"
+  },
+  {
+    "objectID": "about.html#how-i-got-into-engineering",
+    "href": "about.html#how-i-got-into-engineering",
+    "title": "About Me",
+    "section": "How I Got Into Engineering",
+    "text": "How I Got Into Engineering\nMy family got me started with science kits, then robotics and mechatronics kits as I got older. At Mudd, my circuits and digital design classes, E84 and E85, are where everything clicked and started to make sense.\nThe project that has taught me the most is the multisensor polygraph I built with Kathy Guo. Getting several peripherals, an FPGA, and a microcontroller to work together taught me a lot about integration, debugging, and testing sensors on real hardware."
+  },
+  {
+    "objectID": "about.html#research-and-teaching",
+    "href": "about.html#research-and-teaching",
+    "title": "About Me",
+    "section": "Research and Teaching",
+    "text": "Research and Teaching\nIn the Cell Biology, Tissue Engineering and Microfluidics Lab, I work on devices that mix fluids in very small channels. I simulate the flow, 3D print molds, and make and test the devices. In November 2026, I presented at the APS Division of Fluid Dynamics conference in Orlando.\nI’m also a grutor (grader and tutor) for E85 and a steward in the makerspace. I love helping people get unstuck, whether they’re debugging SystemVerilog or learning to weld for a project of their own."
+  },
+  {
+    "objectID": "about.html#why-political-science",
+    "href": "about.html#why-political-science",
+    "title": "About Me",
+    "section": "Why Political Science",
+    "text": "Why Political Science\nI’ve always been into history and how the past shapes who we are and the decisions we make. Political science helps me understand society better. It also fits Mudd’s mission, which grounds engineers in the humanities, social sciences, and arts so they understand the impact of their work on society."
+  },
+  {
+    "objectID": "about.html#outside-of-engineering",
+    "href": "about.html#outside-of-engineering",
+    "title": "About Me",
+    "section": "Outside of Engineering",
+    "text": "Outside of Engineering\nI’ve been playing tennis since I was five, and this winter break I’ve been learning to ski, which has been challenging and exhilarating. I also love making art, from paint by numbers to large oil paintings.\nI love to travel and take on new challenges wherever I go. I’ve done a four-day trek in the Sahyadri hills in India, where I’m from, and hiked Waynapicchu at Machu Picchu and Rainbow Mountain in Peru. In the U.S., conferences have taken me to Orlando and to Boston for SWE. I’ve also been to Texas, New York, Washington, and Connecticut, and I want to explore many more states.\nThe rest of the time, you’ll probably find me getting coffee, thrifting, or wandering through a farmers market. I mostly read nonfiction about history and politics, and I watch a lot of documentaries and action movies."
   }
 ]
