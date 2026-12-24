@@ -19,11 +19,26 @@ and testing of integrated hardware and software systems.
 | 10/27 | Project Proposal | Complete |
 | 11/10 – 11/17 | Design Review Presentation | Complete |
 | 11/17 – 11/18 | Midpoint Report and Demo | Complete |
-| 12/8 – 12/9 | Final Checkoff | Upcoming |
-| 12/10 | Final Report Website | Upcoming |
-| 12/11 | Demo Day | Upcoming |
+| 12/8 – 12/9 | Final Checkoff | Complete |
+| 12/10 | Final Report Website | Complete |
+| 12/11 | Demo Day | Complete |
 
 ::: {.grid}
+
+::: {.g-col-12}
+::: {.card .h-100}
+::: {.card-body}
+
+### Multisensor Polygraph
+
+Our finished final project, built with Kathy Guo. The final report covers
+the FPGA and MCU design, test results, and a demo video.
+
+[View Final Project](https://kathy-guo811.github.io/e155-final-project-report/){.btn .btn-primary}
+
+:::
+:::
+:::
 
 ::: {.g-col-12 .g-col-md-6}
 ::: {.card .h-100}

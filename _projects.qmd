@@ -1,0 +1,83 @@
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+![](images/projects/polygraph.jpg){.card-img-top fig-alt="The finished polygraph in its 3D-printed case, with the display in the lid and the electronics in the base."}
+
+::: {.card-body .project-card}
+
+### Multisensor<br> Polygraph {#multisensor-polygraph}
+
+An E155 final project with Kathy Guo that measures heart rate and skin conductance during a question-and-answer session, using an STM32 microcontroller and an FPGA.
+
+[View Project](https://kathy-guo811.github.io/e155-final-project-report/){.btn .btn-primary}
+
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+![](images/projects/underwater-robot.jpg){.card-img-top fig-alt="The underwater robot: a PVC frame with two thrusters, foam floats, and a sealed electronics enclosure."}
+
+::: {.card-body .project-card}
+
+### Autonomous<br> Underwater Robot {#autonomous-underwater-robot}
+
+A low-cost underwater vehicle that measures depth, temperature and pH. I designed the pH sensor circuit, and our team deployed it at Dana Point.
+
+[View Project](e80/index.qmd){.btn .btn-primary}
+
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+![](images/projects/aes.jpg){.card-img-top fig-alt="Hand-drawn state diagram of the AES controller with four states: LOAD, WAIT, SAVE and DONE."}
+
+::: {.card-body .project-card}
+
+### AES-128<br> Hardware Accelerator {#aes-128-hardware-accelerator}
+
+An encryption core I designed in SystemVerilog for an FPGA. It encrypts 128-bit messages sent by an STM32 over SPI, and I tested it in simulation and on hardware.
+
+[View Project](labs/lab%207/lab7.qmd){.btn .btn-primary}
+
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+![](images/projects/stm32.jpg){.card-img-top fig-alt="Oscilloscope capture of the temperature sensor's SPI signals: clock, chip enable, data out and data in."}
+
+::: {.card-body .project-card}
+
+### STM32 Wi-Fi<br> Temperature Monitor {#stm32-wi-fi-temperature-monitor}
+
+A web page that shows readings from a temperature sensor, controls an LED and changes the sensor's resolution. I wrote the SPI and sensor drivers in C and checked the signal timing on an oscilloscope.
+
+[View Project](labs/lab%206/lab6.qmd){.btn .btn-primary}
+
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+![](images/projects/checkfirst.jpg){.card-img-top fig-alt="The CheckFirst home page, with the headline Not sure about a message? Check it first, beside a phone showing a scam text."}
+
+::: {.card-body .project-card}
+
+### CheckFirst
+
+A phone-friendly web app that helps older adults decide whether a text or email is a scam.
+
+[View Project](e190bo/final-project.qmd){.btn .btn-primary}
+
+:::
+:::
+:::
+
+:::

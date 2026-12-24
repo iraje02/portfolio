@@ -1,16 +1,24 @@
 ---
-title: "Engineering Portfolio"
+title: "Ishita Raje"
+pagetitle: "Ishita Raje"
+format:
+  html:
+    body-classes: home
 ---
-![](images/headshot.jpeg){.profile-photo}
 
-I’m Ishita Raje, an Engineering student at Harvey Mudd College interested in building technologies at the intersection of hardware, computation, and the life sciences.
-My experience spans computational modeling, embedded systems, digital design, microfluidics, and hands-on prototyping. I enjoy working across disciplines to turn technical ideas into physical, testable systems.
-You can learn more about my work experience and projects on my LinkedIn and GitHub.
+::: {.home-intro}
 
-<div class="profile-links">
-  <a class="profile-button linkedin" href="https://www.linkedin.com/in/ishita-raje">LinkedIn ↗</a>
-  <a class="profile-button github" href="https://github.com/iraje02">GitHub ↗</a>
-</div>
+![](images/portrait.jpg){.home-photo fig-alt="Portrait of Ishita Raje" width=480 height=480}
+
+I build and test sensor systems, from analog circuits to embedded hardware.
+
+I'm a junior engineering student at Harvey Mudd College interested in firmware, digital design and software development.
+
+:::
+
+## Projects
+
+{{< include _projects.qmd >}}
 
 ## Explore My Courses
 

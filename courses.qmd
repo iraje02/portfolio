@@ -1,0 +1,38 @@
+---
+title: "Courses"
+toc: false
+---
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body .course-card}
+
+### E155:<br> Microprocessors {#e155-microprocessors}
+
+Labs on microcontrollers, FPGAs, and embedded systems, covering
+digital logic, hardware interfaces, and testing.
+
+[View E155 Labs](e155/index.qmd#labs){.btn .btn-primary}
+
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body .course-card}
+
+### E190BO:<br> AI Amplified Prototyping {#e190bo-ai-amplified-prototyping}
+
+AI-assisted software prototyping, covering neural networks, agentic AI,
+and building and testing full-stack applications.
+
+[View E190BO](e190bo/index.qmd){.btn .btn-primary}
+
+:::
+:::
+:::
+
+:::

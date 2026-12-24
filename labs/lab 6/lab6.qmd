@@ -52,7 +52,7 @@ The measured timings also match the expected values. The SCK frequency was measu
 
 # Technical Documentation
 ## GitHub Repository
-The code for this lab is available in the [GitHub repository](https://github.com/iraje02/E155_MicroPs/tree/main/lab06).
+The code for this lab is available in the [GitHub repository](https://github.com/iraje02/E155_MicroPs/tree/main/lab%206).
 
 ## Schematic Diagram
 The DS1722 was wired on the breadboard with SCK connected to PA5, SDO to PA6, SDI to PB5, and CE to PB4. SERMODE was tied to 3.3 V to select SPI mode. The ESP8266 was plugged into the mikroBUS socket, which connects it to USART1 on the MCU. The onboard LED is connected to PB3. The FPGA DIP switches were left open so the FPGA would not interfere with the MCU's pins.

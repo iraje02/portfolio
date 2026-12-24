@@ -2,20 +2,32 @@ project:
   type: website
 
 website:
-  title: "Ishita Raje | Engineering Portfolio"
+  title: "Ishita Raje"
   navbar:
     left:
       - href: index.qmd
         text: Home
 
-      - href: e155/index.qmd
-        text: "E155 Microprocessors"
+      - href: projects.qmd
+        text: Projects
 
-      - href: e190bo/final-project.qmd
-        text: "E190BO AI Amplified Prototyping"
+      - href: courses.qmd
+        text: Courses
 
-      - href: e80/index.qmd
-        text: "E80 Autonomous Underwater Robot"
+      - href: resume.qmd
+        text: Resume
+
+      - href: about.qmd
+        text: About Me
+
+    right:
+      - icon: linkedin
+        text: LinkedIn
+        href: https://www.linkedin.com/in/ishita-raje
+
+      - icon: github
+        text: GitHub
+        href: https://github.com/iraje02
 
 format:
   html:
