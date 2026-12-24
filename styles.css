@@ -92,3 +92,163 @@ img.profile-photo {
     gap: 14px !important;
   }
 }
+
+.card .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 18px 38px;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: white !important;
+  text-decoration: none !important;
+  --bs-btn-hover-bg: var(--bs-btn-bg);
+  --bs-btn-hover-border-color: var(--bs-btn-border-color);
+  --bs-btn-active-bg: var(--bs-btn-bg);
+}
+
+.card .btn:hover {
+  filter: brightness(1.1);
+}
+
+.card .btn:focus-visible {
+  outline: 3px solid #2274a5;
+  outline-offset: 4px;
+}
+
+/* Course and project cards: keep titles, text and buttons level */
+.course-card,
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-card > p:last-child,
+.project-card > p:last-child {
+  margin-top: auto;
+}
+
+.course-card .btn,
+.project-card .btn {
+  min-width: min(230px, 100%);
+}
+
+/* Landing page projects: smaller cards, three across where there is room */
+.home #projects .grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(235px, 100%), 1fr));
+  gap: 20px;
+}
+
+.home #projects .grid > div {
+  grid-column: auto;
+}
+
+.home #projects .card > p {
+  margin-bottom: 0;
+}
+
+.home #projects .card-img-top {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.home #projects .project-card {
+  margin: 0;
+  padding: 14px;
+}
+
+.home #projects .project-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.home #projects .project-card > p {
+  margin-bottom: 14px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.home #projects .project-card > p:last-child {
+  margin-bottom: 0;
+}
+
+.home #projects .btn {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .home #projects .card-img-top {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* Landing page intro: name and summary on the left, photo on the right */
+.home main.content {
+  position: relative;
+}
+
+.home #title-block-header {
+  margin: 24px 0 12px;
+  padding-right: 230px;
+}
+
+.home h1.title {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  letter-spacing: -0.02em;
+}
+
+.home-intro {
+  min-height: 160px;
+  margin-bottom: 48px;
+  padding-right: 230px;
+}
+
+.home-intro p {
+  margin-bottom: 10px;
+}
+
+.home-intro p:nth-of-type(2) {
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+img.home-photo {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (max-width: 600px) {
+  .home #title-block-header {
+    display: flex;
+    align-items: center;
+    min-height: 104px;
+    margin-top: 16px;
+    padding-right: 116px;
+  }
+
+  .home-intro {
+    padding-right: 0;
+  }
+
+  img.home-photo {
+    top: 28px;
+    right: 12px;
+    width: 104px;
+    height: 104px;
+  }
+}
